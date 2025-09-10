@@ -1,23 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./UserList.css";
 import Users from "./Users";
+import Loading  from "./Loading.jsx";
 
 const UserList = () => {
     let [select, setSelect] = useState('all');
     let [sort, setSort] = useState('');
     let [input, setInput] = useState('');
+    let [load, setLoad] = useState(true);
+    
+    useEffect(() => {
+      setTimeout(() => {
+        setLoad(false)
+      }, 2000)
+    }, []);
 
     function change(num){
       setSelect(num)
     }
     function sortlist(e){
-        setSort(e.target.value)
+      setSort(e.target.value)
     }
     function inputText(e){
       setInput(e.target.value)
     }
 
     return (
+      <>
+      {load ? <Loading /> :
       <section className="container">
         <div className="userlist">
           <div className="top-section">
@@ -39,10 +49,12 @@ const UserList = () => {
         </div>
         </div>
         <div className="list">
-            <Users select={select} sort={sort} input={input} />
+            <Users select={select} sort={sort} input={input} /> 
         </div>
       </div>
     </section>
+    }
+    </>
   );
 };
 
